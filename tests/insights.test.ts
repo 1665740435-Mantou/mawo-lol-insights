@@ -179,3 +179,12 @@ describe('Teammates and opponents', () => {
     expect(enemy([...list, match(7, true, 'a'), match(8, true, 'a')])?.streak).toBe(2);
   });
 });
+
+it('excludes partial teams and negative kill counts only from participation', () => {
+  const list = games(10);
+  list[0]!.rows.pop();
+  list[1]!.rows[9]!.k = -1;
+  const axes = radar(list);
+  expect(axes[2]).toMatchObject({score: 75, samples: 8});
+  expect(axes[3]!.samples).toBe(10);
+});

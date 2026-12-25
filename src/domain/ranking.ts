@@ -1,4 +1,4 @@
-import { REALM_IDS, type RealmId, type RealmThresholds } from './policy';
+import { validateThresholds, REALM_IDS, type RealmId, type RealmThresholds } from './policy.js';
 
 export interface Tally {
   publicId: string;
@@ -30,9 +30,19 @@ const byPublicId = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
  * P = 100 × (players with a strictly lower score) / (N − 1). One player alone is P = 0.
  */
 export function computeStandings(tallies: readonly Tally[], thresholds: RealmThresholds): Standing[] {
+  const problem = validateThresholds(thresholds);
+  if (problem) throw new RangeError('Invalid thresholds ' + problem);
+  const ids = new Set<string>();
+  for (const t of tallies) {
+    if (typeof t?.publicId !== 'string' || !t.publicId.trim() || ids.has(t.publicId))
+      throw new TypeError('Expected a unique, non-empty publicId');
+    ids.add(t.publicId);
+    if (![t.up, t.down].every(v => Number.isSafeInteger(v) && v >= 0))
+      throw new RangeError('Votes must be nonnegative safe integers');
+  }
   const n = tallies.length;
   const rows = tallies
-    .map((t) => ({ ...t, score: t.up - t.down }))
+    .map((t) => ({ publicId: t.publicId, up: t.up, down: t.down, score: t.up - t.down }))
     .sort((a, b) => b.score - a.score || byPublicId(a.publicId, b.publicId));
 
   const out: Standing[] = [];
