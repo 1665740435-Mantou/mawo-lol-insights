@@ -47,3 +47,12 @@ describe('standings', () => {
     expect(validateThresholds({ ...T, feisheng: 120 })).toBe('out_of_range');
   });
 });
+
+it.each([NaN, Infinity, -1, 1.5, Number.MAX_SAFE_INTEGER + 1])('rejects invalid vote count %s', up => {
+  expect(() => computeStandings([{ publicId: 'a', up, down: 0 }], T)).toThrow(/Votes/);
+});
+it('requires distinct IDs and ordered thresholds', () => {
+  const row = {publicId: 'a', up: 1, down: 0};
+  expect(() => computeStandings([row, row], T)).toThrow(/unique/);
+  expect(() => computeStandings([row], {...T, jindan: 8})).toThrow(/thresholds/);
+});

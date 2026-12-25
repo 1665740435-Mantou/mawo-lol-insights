@@ -1,6 +1,6 @@
-import {personal,type BookEntry} from './journal';
-import {idKey,validId} from './profile';
-import type {PublicPlayer} from '@/api/contract';
+import {personal,type BookEntry} from './journal.js';
+import {idKey,validId} from './profile.js';
+import type {PublicPlayer} from '../api/contract.js';
 
 export type Axis={name:string;label:string;score:number|null;samples:number;rule:string};
 export type Bond={title:'Nemesis'|'Duo'|'BestMatchup'|'ToughPairing'|'Rival';player:PublicPlayer;total:number;wins:number;streak:number};
@@ -25,7 +25,8 @@ export function radar(games:Game[]):Axis[]{
  const participation=games.map(g=>{
    const start=g.seat<5?0:5,team=g.rows.slice(start,start+5);
    const p=personal(g),k=team.reduce((s,x)=>s+(x.k??0),0);
-   if(!k||team.some(x=>x.k===null)||p.k===null||p.a===null||p.k+p.a>k)return null;
+   if(team.length!==5||!k||team.some(x=>x.k===null||!Number.isSafeInteger(x.k)||x.k<0))return null;
+   if(p.k===null||p.a===null||!Number.isSafeInteger(p.a)||p.a<0||p.k+p.a>k)return null;
    return 100*(p.k+p.a)/k;
  });
  const heroes=new Set(games.map(g=>personal(g).hero).filter(Boolean)).size;

@@ -1,14 +1,14 @@
-import type {PublicPlayer} from '@/api/contract';
+import type {PublicPlayer} from '../api/contract.js';
 export const modes=['In-house','Mawo Cup','Exhibition','Solo/Duo','Flex','Normal','ARAM','Custom'] as const;
 export const lanes=['Top','Jungle','Mid','Bot','Support','Fill'] as const;
 export type Visibility='private'|'members'|'public';
 export type ScoreRow={name:string;hero:string;k:number|null;d:number|null;a:number|null;lane:typeof lanes[number];cs:number|null;damage:number|null;gold:number|null;vision:number|null;items:string};
 export type Box=[number,number,number,number];
-export type Game={masks?:Box[];format?:import("./club").Format;round?:number;rows:ScoreRow[];seat:number;win:boolean;playedAt:string;mode:typeof modes[number];region:string;duration:string;note:string;matchId:string|null};
+export type Game={masks?:Box[];format?:import("./club.js").Format;round?:number;rows:ScoreRow[];seat:number;win:boolean;playedAt:string;mode:typeof modes[number];region:string;duration:string;note:string;matchId:string|null};
 export type BookEntry=Game&{unmatched?:boolean;id:string;owner:string;version:number;excluded:boolean;createdAt:string};
 export type Entry=BookEntry&{image?:string;player:PublicPlayer};
 export type Scan={rows:(Pick<ScoreRow,'name'|'hero'|'k'|'d'|'a'>&{seat:number;uncertain:boolean;candidates?:string[];low?:('name'|'hero'|'k'|'d'|'a')[];box?:[number,number,number,number]})[];crop?:[number,number,number,number];playedAt?:string;outcome:'win'|'loss'|null;duration:string};
-export type JournalView={entries:Entry[];radar?:import('./insights').Axis[];relations?:import('./insights').Bond[];player?:PublicPlayer;mine?:boolean;aliases?:string[];visibility?:Visibility;hidden?:boolean;id?:string;matchId?:string|null};
+export type JournalView={entries:Entry[];radar?:import('./insights.js').Axis[];relations?:import('./insights').Bond[];player?:PublicPlayer;mine?:boolean;aliases?:string[];visibility?:Visibility;hidden?:boolean;id?:string;matchId?:string|null};
 export type JournalAction=
  | {op:'read';target?:string;admin?:boolean;summary?:boolean}
  | {op:'privacy';visibility:Visibility}
