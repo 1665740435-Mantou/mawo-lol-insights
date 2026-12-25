@@ -1,17 +1,45 @@
 # Licensing and attribution
 
-**MIT applies only to the source files below.** Each has an SPDX header. The [MIT text](LICENSES/MIT.txt) uses the public account name `1665740435-Mantou` for the copyright notice.
+Copyright (c) 2026 1665740435-Mantou
+
+The copyright holder licenses the original project code in the files listed below under the [MIT License](LICENSES/MIT.txt), subject to the exclusions on this page. This includes earlier and newly added code, whether written directly or with AI assistance, to the extent the holder has the right to license it.
+
+The list applies even where a file has no SPDX header. A listed file can contain excluded material. Include the MIT copyright and permission notice with copies or substantial portions of the covered code. Preserve all existing notices.
+
+## Covered source files
+
+Paths are relative to the repository root. Only the listed paths are included.
+
+### Analytics and public types
+
+- [`src/api/contract.ts`](src/api/contract.ts)
+- [`src/domain/club.ts`](src/domain/club.ts)
+- [`src/domain/insights.ts`](src/domain/insights.ts)
+- [`src/domain/journal.ts`](src/domain/journal.ts)
+- [`src/domain/policy.ts`](src/domain/policy.ts)
+- [`src/domain/profile.ts`](src/domain/profile.ts)
+- [`src/domain/ranking.ts`](src/domain/ranking.ts)
+
+### Command and test runner
 
 - [`scripts/standings.mjs`](scripts/standings.mjs)
+- [`vitest.config.ts`](vitest.config.ts)
+
+### Tests
+
 - [`tests/cli.test.mjs`](tests/cli.test.mjs)
+- [`tests/insights.test.ts`](tests/insights.test.ts)
+- [`tests/standings.test.ts`](tests/standings.test.ts)
 
-This is the complete list for this revision. Only original contributions that the holder is entitled to license are covered. Everything else retains its existing terms. No license is added for unlisted files, data, artwork, fonts, marks or dependencies. An import or build step does not extend the grant. Preserve existing copyright notices.
+## Scope limits
 
-## Match data and earlier code
+Files outside the list receive no new license here. This includes the documentation, repository metadata, CI workflows and JSON configuration. Third-party and unverified external code, dependencies, data and fixtures, identity marks, fonts, artwork, images, audio, video and other media are excluded even when embedded in a listed file. MIT covers the test logic. Test inputs and generated media stay outside the grant.
 
-The original analytics modules, their supporting types and earlier tests have no separate license in the inspected snapshot. The Git author alone does not establish the rights to relicense those files. Confirm ownership of the extracted modules before adding them here. The command imports compiled ranking code, so its license alone cannot authorize distribution of the entire tool.
+Imports, builds and bundled copies do not extend this grant. Existing licenses and copyright notices continue to apply. No trademark or endorsement rights are granted.
 
-The example vote totals are fictional. The numeric fixture and any player data, uploads, game artwork, logos and League of Legends or Riot Games marks are outside the code grant. No fonts or media are bundled in the source snapshot.
+## Data and game references
+
+The grant includes the algorithms, application types, command and test logic. It excludes `examples/league.json`, the example vote totals, embedded match and player records, uploaded material and any real or synthetic datasets. No game artwork, player identity, League of Legends or Riot Games branding, or font files are licensed here.
 
 ## Build dependencies
 

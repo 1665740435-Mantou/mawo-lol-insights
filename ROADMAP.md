@@ -10,4 +10,4 @@ The data contract is a list of public IDs and integer votes. Ranks use competiti
 
 1. Add a match-import validator. Reject a missing player seat with a row number before the radar accesses the row.
 2. Benchmark large leagues with synthetic ties. Replace repeated sorting for next-tier estimates only if every row still agrees with a simple reference calculation.
-3. Confirm provenance for the earlier calculation modules before offering a package for reuse.
+3. Before packaging the analytics modules, verify the package contains the MIT notice and excludes example data and third-party build tools.

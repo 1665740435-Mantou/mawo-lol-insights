@@ -2,7 +2,7 @@
 
 **League of Legends analytics for community in-house games**
 
-**Limited license.** MIT covers only the [listed source files](LICENSING.md). Earlier code, dependencies, media and branding are outside this grant.
+**[Source license and exclusions](LICENSING.md)** — MIT covers the listed match analytics, ranking code, CLI and tests. Match data, game branding and dependencies are excluded.
 
 ## Run a four-player league
 
